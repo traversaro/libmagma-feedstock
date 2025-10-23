@@ -97,6 +97,7 @@ source:
 build:
   number: 4
   skip: true  # [cuda_compiler_version == "None"]
+  skip: true  # [cuda_compiler_version != "12.9" and arm_variant_type == "tegra"]
   # debugging skips below
   # skip: true  # [not (linux64 and cuda_compiler_version == "12.9")]
   # skip: true  # [not win]
@@ -115,6 +116,7 @@ requirements:
     # - m2-perl  # [win]
     # - make  # [unix]
     - ninja
+    - arm-variant * {{ arm_variant_type }}  # [cuda_compiler_version != "None" and aarch64]
   host:
     - cuda-version {{ cuda_compiler_version }}
     - cuda-cudart-dev
